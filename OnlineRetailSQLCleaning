@@ -1,0 +1,140 @@
+/* 
+Project:
+
+Pull historical sales or order data, clean it in SQL, 
+build a demand forecast model in Python 
+(moving average, exponential smoothing, or simple regression), 
+and visualize forecast vs. actual demand in Tableau. 
+Bonus: layer in a reorder point or safety stock calculation.
+*/
+
+-- Counting the total number of records in the OnlineRetail table
+SELECT
+	TOP 100 *
+FROM
+	OnlineRetail;
+
+SELECT
+	COUNT(*)
+FROM
+	OnlineRetail;
+
+-- Finding errors
+SELECT
+	*
+FROM
+	OnlineRetail
+WHERE
+	UnitPrice = 0 
+	OR 
+	UnitPrice < 0
+	OR
+	Quantity <= 0
+	OR
+	InvoiceNo IS NULL;
+
+-- Finding duplicates
+WITH Duplicates AS (
+	SELECT
+		*,
+		ROW_NUMBER() OVER(PARTITION BY
+		InvoiceNo,
+		StockCode,
+		Description,
+		Quantity,
+		InvoiceDate,
+		UnitPrice,
+		CustomerID,
+		Country
+		ORDER BY InvoiceNo) AS row_num
+	FROM
+		OnlineRetail
+		)
+
+-- Creating a clean table for analysis
+SELECT
+	*
+	INTO
+	OnlineClean
+FROM
+	Duplicates
+WHERE
+	row_num = 1
+	AND
+	UnitPrice > 0 
+	AND 
+	UnitPrice > 0
+	AND
+	Quantity > 0
+	AND
+	InvoiceNo IS NOT NULL;
+
+
+-- Putting all the dirty and messy data into its own table
+SELECT
+	*
+	INTO
+	OnlineDirty
+FROM
+	Duplicates
+WHERE
+	row_num > 1
+	OR
+	UnitPrice = 0 
+	OR 
+	UnitPrice < 0
+	OR
+	Quantity <= 0
+	OR
+	InvoiceNo IS NULL;
+
+
+
+-- Checking for NULLs
+SELECT
+	SUM(CASE WHEN InvoiceNo IS NULL THEN 1 ELSE 0 END) AS NullInvoiceNo,
+	SUM(CASE WHEN StockCode IS NULL THEN 1 ELSE 0 END) AS NullStockCode,
+	SUM(CASE WHEN Description IS NULL THEN 1 ELSE 0 END) AS NullDescription,
+	SUM(CASE WHEN Quantity IS NULL THEN 1 ELSE 0 END) AS NullQuantity,
+	SUM(CASE WHEN InvoiceDate IS NULL THEN 1 ELSE 0 END) AS NullInvoiceDate,
+	SUM(CASE WHEN UnitPrice IS NULL THEN 1 ELSE 0 END) AS NullUnitPrice,
+	SUM(CASE WHEN CustomerID IS NULL THEN 1 ELSE 0 END) AS NullCustomerID,
+	SUM(CASE WHEN Country IS NULL THEN 1 ELSE 0 END) AS NullCountry
+FROM
+	OnlineClean;
+
+-- Changing InvoiceDate from DateTime to Date
+ALTER TABLE	OnlineClean
+ALTER COLUMN InvoiceDate DATE;
+
+-- Adding M & Y to separate out InvoiceDate
+ALTER TABLE OnlineClean
+ADD InvMonth INT, InvYear INT;
+ALTER TABLE OnlineClean
+ADD InvDay INT;
+
+
+UPDATE OnlineClean
+SET InvMonth = MONTH(InvoiceDate),
+InvYear = YEAR(InvoiceDate);
+UPDATE OnlineClean
+SET InvDay = DAY(InvoiceDate);
+
+ALTER TABLE OnlineClean
+DROP COLUMN row_num
+
+SELECT
+	Country,
+	COUNT(country) AS count_country
+FROM
+	OnlineClean
+GROUP BY
+	Country
+ORDER BY
+	count_country;
+
+-- Coalesce to set all NULL customerIDs to 0 
+UPDATE OnlineClean
+SET CustomerID = COALESCE(CustomerID, 0)
+WHERE CustomerID IS NULL;
+
