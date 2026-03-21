@@ -1,0 +1,6 @@
+Topic,total_calls,pct_of_total,avg_speed_answer,avg_handle_time,avg_satisfaction,resolution_rate
+Admin Support,976,19.52,67.3,228.0,3.4,90.9
+Contract related,976,19.52,67.2,228.0,3.4,89.9
+Payment related,1007,20.14,68.2,215.9,3.4,89.1
+Streaming,1022,20.44,66.9,227.7,3.4,88.4
+Technical Support,1019,20.38,68.1,225.1,3.4,91.4

@@ -1,0 +1,26 @@
+wait_bins,Topic,avg_satisfaction,call_count
+0-10s,Admin Support,3.9,11
+0-10s,Contract related,3.3,6
+0-10s,Payment related,3.8,8
+0-10s,Streaming,3.0,8
+0-10s,Technical Support,4.3,3
+11-20s,Admin Support,3.4,54
+11-20s,Contract related,3.5,72
+11-20s,Payment related,3.1,75
+11-20s,Streaming,3.5,76
+11-20s,Technical Support,3.6,61
+21-30s,Admin Support,3.4,97
+21-30s,Contract related,3.6,67
+21-30s,Payment related,3.3,68
+21-30s,Streaming,3.3,62
+21-30s,Technical Support,3.5,83
+31-60s,Admin Support,3.4,194
+31-60s,Contract related,3.3,200
+31-60s,Payment related,3.2,192
+31-60s,Streaming,3.5,242
+31-60s,Technical Support,3.4,217
+60s+,Admin Support,3.4,439
+60s+,Contract related,3.4,444
+60s+,Payment related,3.5,475
+60s+,Streaming,3.4,459
+60s+,Technical Support,3.4,441
