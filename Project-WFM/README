@@ -1,0 +1,70 @@
+# Call Center Workforce Management & Forecasting
+
+## Project Overview
+A complete workforce management solution analyzing inbound call volume, 
+service levels, and staffing requirements. This project demonstrates 
+the full data workflow: SQL for data cleaning/transformation, 
+Python for advanced analytics and forecasting, and Looker for interactive dashboards.
+
+## Tech Stack
+| Tool | Purpose |
+|------|---------|
+| **SQL** | Data cleaning, transformation, and aggregation |
+| **Python** | Advanced analytics, forecasting, staffing calculations |
+| **Looker** | Interactive dashboards and executive reporting |
+
+## Project Structure
+├── sql/
+│ ├── 01_clean_transform.sql # Data cleaning & type conversion
+│ ├── 02_aggregations.sql # Daily/hourly aggregations
+│ └── 03_feature_engineering.sql # Time-based features
+├── python/
+│ ├── analysis.ipynb # Complete analysis notebook
+│ └── requirements.txt # Python dependencies
+├── looker/
+│ └── dashboard_screenshots/ # Dashboard images
+├── outputs/ # Exported CSV results
+└── data_dictionary.md # Column definitions
+
+## Key Analyses
+
+### 1. Call Volume Metrics
+- Daily, hourly, and weekday volume patterns
+- Peak hour identification
+- Topic distribution analysis
+
+### 2. Service Level Analysis
+- Average/median speed to answer
+- Service level (% answered within 20 seconds)
+- 80th, 90th, and 95th percentiles
+
+### 3. Abandonment Analysis
+- Abandonment rates by hour and weekday
+- Short vs long abandonment patterns
+
+### 4. Forecasting
+- 14-day volume forecast using weighted moving average
+- Staffing requirements using Erlang-C approximation
+- Trend analysis with ±15% confidence intervals
+
+### 5. Agent Performance
+- Individual agent metrics (volume, handle time, satisfaction)
+
+## Results Dashboard
+![Executive Dashboard](looker/dashboard_screenshots/executive_dashboard.png)
+
+## Key Insights
+- **Peak Volume:** Tuesdays at 10:00-11:00 AM
+- **Current Service Level:** 78% (Goal: 80%)
+- **Forecasted Growth:** +6.2% week-over-week
+- **Staffing Recommendation:** 8-10 agents during peak hours
+
+## How to Replicate
+1. Run SQL scripts to clean and transform data
+2. Execute Python notebook for analysis and forecasting
+3. Import CSVs to Looker for dashboarding
+
+## Tools & Versions
+- PostgreSQL 14
+- Python 3.10 (pandas, numpy, sqlalchemy)
+- Looker Studio
